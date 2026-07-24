@@ -1,0 +1,10 @@
+{
+  "name": "dart-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "DART 전자공시 조회 도구 (Claude가 호출)",
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  }
+}
