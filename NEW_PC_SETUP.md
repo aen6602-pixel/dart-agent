@@ -48,6 +48,9 @@ pip install -r requirements.txt   # Python 프로젝트가 있으면
 - `--use-system-ca` 는 **사내망 SSL 검사용**이다. 사외망/개인PC에서는 빼도 되고, 그대로 둬도 대개 동작한다.
 - 회사 PC에서 막혔던 DART 접속(사내 게이트웨이 502)은 사외망에서 해결될 가능성이 크다.
 
+## 7. Claude에게 맥락 넘기기
+각 저장소의 `CLAUDE.md`가 Claude Code 실행 시 자동으로 읽혀 `dart-agent/HANDOFF.md`(이전 PC 작업 맥락)로 안내한다. 처음 한 번은 Claude에게 "HANDOFF.md 읽고 메모리에 저장해줘"라고 하면 이후 대화에서도 기억한다.
+
 ## 다시 생성되는 것 (clone 후 자동)
 - `node_modules/` — `npm install`
 - `corpcodes-full.json`, `semicon-db/cache/` — 첫 실행 시 DART에서 자동 다운로드/생성
