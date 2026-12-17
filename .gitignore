@@ -5,6 +5,8 @@ package-lock.json
 # Secrets & config
 secrets.json
 config.json
+.env
+.env.local
 
 # Project files
 조사자료/
@@ -21,3 +23,11 @@ _archive/
 # OS
 .DS_Store
 Thumbs.db
+
+# 업무 데이터 덤프 / 재무 스냅샷 (코드 아님 — 이관 제외)
+isc_*.json
+tse_*.json
+pmt_*.json
+
+# 실행 산출물(이미지·zip 등 업무 자료)
+실행/

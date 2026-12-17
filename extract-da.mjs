@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-let AdmZip; try { AdmZip = require("adm-zip"); } catch { AdmZip = require("C:/Users/3100092/target-tracker/node_modules/adm-zip"); }
-function loadKey(){for(const p of ["C:/Users/3100092/Desktop/projects/target-tracker/secrets.json","C:/Users/3100092/target-tracker/secrets.json",path.join(__dirname,"secrets.json")]){try{const s=JSON.parse(fs.readFileSync(p,"utf8"));if(s.dartApiKey)return s.dartApiKey;}catch{}}return"";}
+let AdmZip; try { AdmZip = require("adm-zip"); } catch { AdmZip = require(path.join(__dirname, "..", "target-tracker", "node_modules", "adm-zip")); }
+function loadKey(){for(const p of [path.join(__dirname,"secrets.json"),path.join(__dirname,"..","target-tracker","secrets.json")]){try{const s=JSON.parse(fs.readFileSync(p,"utf8"));if(s.dartApiKey)return s.dartApiKey;}catch{}}return"";}
 const KEY=loadKey();
 const [,,rcept,company]=process.argv;
 const decEuc=new TextDecoder("euc-kr");

@@ -14,17 +14,16 @@ let AdmZip;
 try {
   AdmZip = require("adm-zip");
 } catch {
-  AdmZip = require(path.join(
-    "C:/Users/3100092/target-tracker/node_modules/adm-zip"
-  ));
+  AdmZip = require(path.join(__dirname, "..", "target-tracker", "node_modules", "adm-zip"));
 }
 
-// ---------- DART 키 읽기 (자체 secrets → target-tracker secrets 순) ----------
+// ---------- DART 키 읽기 (환경변수 → 자체 secrets → target-tracker secrets 순) ----------
+// 클라우드(Railway 등)에서는 DART_API_KEY 환경변수를 최우선으로 사용한다.
 function loadKey() {
+  const envKey = process.env.DART_API_KEY;
+  if (envKey && envKey.trim()) return envKey.trim();
   const candidates = [
     path.join(__dirname, "secrets.json"),
-    "C:/Users/3100092/target-tracker/secrets.json",
-    "C:/Users/3100092/Desktop/projects/target-tracker/secrets.json",
     path.join(__dirname, "..", "target-tracker", "secrets.json"),
   ];
   for (const p of candidates) {
@@ -38,7 +37,7 @@ function loadKey() {
 const DART_KEY = loadKey();
 if (!DART_KEY) {
   console.error(
-    "❌ DART API 키를 찾지 못했습니다. dart-agent/secrets.json 또는 target-tracker/secrets.json 에 dartApiKey 가 있어야 합니다."
+    "❌ DART API 키를 찾지 못했습니다. 환경변수 DART_API_KEY 를 설정하거나, dart-agent/secrets.json 에 dartApiKey 가 있어야 합니다."
   );
   process.exit(1);
 }

@@ -7,8 +7,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 function loadKey() {
   const cands = [
     path.join(__dirname, "secrets.json"),
-    "C:/Users/3100092/target-tracker/secrets.json",
-    "C:/Users/3100092/Desktop/projects/target-tracker/secrets.json",
     path.join(__dirname, "..", "target-tracker", "secrets.json"),
   ];
   for (const p of cands) {

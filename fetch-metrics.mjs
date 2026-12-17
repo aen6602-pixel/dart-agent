@@ -8,8 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 function loadKey() {
   const candidates = [
     path.join(__dirname, "secrets.json"),
-    "C:/Users/3100092/target-tracker/secrets.json",
-    "C:/Users/3100092/Desktop/projects/target-tracker/secrets.json",
+    path.join(__dirname, "..", "target-tracker", "secrets.json"),
   ];
   for (const p of candidates) {
     try { const s = JSON.parse(fs.readFileSync(p, "utf-8")); if (s.dartApiKey) return s.dartApiKey; } catch {}

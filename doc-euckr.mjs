@@ -7,13 +7,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 let AdmZip;
 try { AdmZip = require("adm-zip"); }
-catch { AdmZip = require("C:/Users/3100092/target-tracker/node_modules/adm-zip"); }
+catch { AdmZip = require(path.join(__dirname, "..", "target-tracker", "node_modules", "adm-zip")); }
 
 function loadKey() {
   const cands = [
     path.join(__dirname, "secrets.json"),
-    "C:/Users/3100092/target-tracker/secrets.json",
-    "C:/Users/3100092/Desktop/projects/target-tracker/secrets.json",
+    path.join(__dirname, "..", "target-tracker", "secrets.json"),
   ];
   for (const p of cands) { try { const s = JSON.parse(fs.readFileSync(p,"utf-8")); if (s.dartApiKey) return s.dartApiKey; } catch {} }
   return "";

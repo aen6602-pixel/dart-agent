@@ -4,7 +4,14 @@
   "type": "module",
   "private": true,
   "description": "DART 전자공시 조회 도구 (Claude가 호출)",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
+    "@anthropic-ai/claude-code": "^2.1.177",
     "adm-zip": "^0.5.16"
   }
 }
